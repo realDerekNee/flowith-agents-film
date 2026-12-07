@@ -7,3 +7,4 @@ cloud/hosts
 cloud/.r*
 src/.cc-cover.html
 .DS_Store
+plates/

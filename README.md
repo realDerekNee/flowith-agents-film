@@ -32,7 +32,7 @@ Requirements: Node 20+, Google Chrome, ffmpeg, zsh. Blender 5.3 only if you rend
 
 ```bash
 npm install
-zsh scripts/fetch-plates.sh            # the rendered 3D plates, ~820 MB, into assets/frames
+npm run plates                         # the rendered 3D plates: 10 videos, ~190 MB, unpacked into assets/frames
 npm run stills -- 9.5 45 74.6          # a few frames as PNG → out/stills
 zsh scripts/export.sh my-film          # the whole film → out/my-film.mp4 (silent: bring your own music, see music/)
 zsh scripts/export.sh my-film-zh "" lang=zh   # the Chinese version
@@ -94,7 +94,8 @@ zsh cloud/down.sh                    # delete the machines and their disks
 blender/   cc.py (the 3D scenes), look-dev tweaks (lookdev_*.py), still and variant helpers, camcheck.py
 src/       cc.html (the page), cc.js (the edit), cc-cards.js, cc-glass.js/.css, cc-marks.js, engine.js, zh.js, fonts/inter
 cc-film/   tex/: the textures the 3D cards wear (made from the page itself with scripts/cctex.mjs)
-assets/    the images the 2D layer shows, the Flowith logo; frames/ holds the plates (downloaded or rendered)
+assets/    the images the 2D layer shows, the Flowith logo; frames/ holds the plates as JPEG frames
+plates/    the plates as video (downloaded by npm run plates; scripts/unpack-plates.sh turns them into frames)
 scripts/   render, export, self-check, covers, review boards
 cloud/     render the plates on rented GPUs
 music/     bring your own track (see music/README.md)
