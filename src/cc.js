@@ -9,7 +9,7 @@ if (TEXMODE) {   // texture studio: scripts/cctex.mjs puts one card at a time he
   window.setTex = async n => { st.innerHTML = CCK.TEX[n](); await document.fonts.ready; await Promise.all([...st.querySelectorAll("img")].map(i => i.decode().catch(() => {}))); return true }
 }
 else {
-// ════════════════════ timeline: Ooh La La, 144.56 BPM. The band comes in at T0; the chorus at bar 24; the song breaks for one bar at 32 ════════════════════
+// ════════════════════ timeline: the score at 144.56 BPM. The band comes in at T0; the chorus at bar 24; the song breaks for one bar at 32 ════════════════════
 const T0 = 7.16, BAR = 4 * BEAT, B = b => T0 + b * BAR
 window.DURATION = B(45) + 2.2
 window.GRAIN_FPS = 60   // the grain changes on every frame of a 60 fps film
