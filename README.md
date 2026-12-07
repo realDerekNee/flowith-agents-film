@@ -7,6 +7,8 @@ iterated with Claude Code, one conversation with a director.
 The film introduces the full Claude Code, Codex and Gemini agents running on a Flowith canvas, each on its own cloud Mac
 with an NVIDIA RTX PRO 6000. It shipped in English and Chinese.
 
+Watch it, or make your own copy on a canvas, in the [Flowith community](https://flowith.io/community/the-claude-code-codex-and-gemini-launch-film).
+
 ## How it is built
 
 ```
