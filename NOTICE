@@ -1,0 +1,18 @@
+Flowith Agents Film
+
+Third-party marks
+  Claude and Claude Code are trademarks of Anthropic, PBC.
+  OpenAI and Codex are trademarks of OpenAI.
+  Google, Gemini and Antigravity are trademarks of Google LLC.
+  Apple, Mac and Mac mini are trademarks of Apple Inc.
+  NVIDIA, RTX and RTX PRO are trademarks of NVIDIA Corporation.
+  Flowith is a trademark of Flowith.
+These marks, the product icons in src/cc-marks.js and cc-film/tex, and any logo drawn by the scene are not covered by
+the MIT licence. They appear only to name the products the film is about; using them does not imply endorsement by
+their owners, and you need their owners' permission for any other use.
+
+Fonts
+  Inter (src/fonts/inter) is licensed under the SIL Open Font License 1.1; see src/fonts/inter/LICENSE.txt.
+
+Not included
+  The soundtrack of the released film.

@@ -1,0 +1,9 @@
+node_modules/
+out/
+assets/frames/
+music/*
+!music/README.md
+cloud/hosts
+cloud/.r*
+src/.cc-cover.html
+.DS_Store

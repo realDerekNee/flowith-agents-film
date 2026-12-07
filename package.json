@@ -1,0 +1,14 @@
+{
+  "name": "flowith-agents-film",
+  "private": true,
+  "type": "module",
+  "description": "A launch film made entirely in code: Blender Python for the 3D plates, HTML/CSS/JS for the motion graphics, ffmpeg to put it together.",
+  "scripts": {
+    "stills": "node scripts/render.mjs src/cc.html stills out/stills",
+    "export": "zsh scripts/export.sh",
+    "check": "zsh scripts/selfcheck.sh"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

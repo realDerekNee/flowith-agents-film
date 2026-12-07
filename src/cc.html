@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Claude Code & Codex on canvas</title>
+<link rel="stylesheet" href="cc-glass.css">
+<style>
+:root { --ink: #1d1d1f; --teal: #0083A2; --sans: "Oracle", "PingFang SC", "Hiragino Sans GB", sans-serif; --mono: "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body.tex .lg { background: rgba(8,10,14,.16); box-shadow: none; } body.tex .lg::before, body.tex .lg::after { display: none; }   /* textures for 3D: the glass is the slab, the texture only what sits on it */
+body { font-family: var(--sans); -webkit-font-smoothing: antialiased; color: var(--ink); }
+#atmo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: transparent; color: #f5f5f7; }
+#grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 80; pointer-events: none; }
+.reflect { -webkit-box-reflect: below 18px linear-gradient(transparent 72%, rgba(255,255,255,.14)); }
+.scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+.abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.c { transform-origin: 50% 50%; }
+.card { position: absolute; left: 0; top: 0; border-radius: 56px; corner-shape: squircle; overflow: hidden; background: #17191D;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 28px 70px -14px rgba(0,0,0,.75); }   /* 3.0 media card: squircle + hairline */
+.card > img, .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dots { background-color: #F1F2F4; background-image: radial-gradient(#C9CDD3 1.3px, transparent 1.6px); background-size: 30px 30px; }
+.dots-dark { background-color: transparent; background-image: radial-gradient(rgba(68,74,86,.55) 1.2px, transparent 1.5px); background-size: 30px 30px; }
+.h { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 600; letter-spacing: -0.01em; text-align: center; text-shadow: 0 0 42px rgba(51,215,255,.1); }
+.h .ch { display: inline-block; will-change: transform, opacity, filter; white-space: pre; }
+.h i, .laica { font-family: "Laica", serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+.eyebrow { font-size: 30px; font-weight: 600; color: #33D7FF; letter-spacing: 0; }
+.pill { position: absolute; left: 0; top: 0; background: rgba(23,25,29,.94); color: #fff; border-radius: 999px; padding: 0 30px; display: flex; align-items: center; gap: 12px;
+  font-size: 26px; font-weight: 500; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 24px -6px rgba(0,0,0,.6); backdrop-filter: blur(16px); white-space: nowrap; }
+.label { position: absolute; left: 0; top: 0; font-size: 20px; color: #A9AFBB; white-space: nowrap; text-align: center; }
+.tag { position: absolute; left: 16px; top: 14px; font-size: 17px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.4); color: #fff; backdrop-filter: blur(12px) saturate(1.5); }   /* frosted pill over media */
+.ui { font-size: 22px; }
+.mono { font-family: var(--mono); }
+#flo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 50; pointer-events: none; }
+#fade { position: absolute; inset: 0; background: #000; z-index: 90; opacity: 0; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px; border-radius: 10px; background: #002933; color: #33D7FF; font-size: 20px; margin: 3px 4px; vertical-align: middle; }
+.chip img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+.dark .chip { background: #002933; color: #66E1FF; }
+.edge { position: absolute; left: 0; top: 0; overflow: visible; }
+.cursor { position: absolute; left: 0; top: 0; }
+.cursor .nm { position: absolute; left: 22px; top: 24px; padding: 4px 12px; border-radius: 999px; color: #fff; font-size: 19px; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="atmo" width="1920" height="1080"></canvas>
+<div id="stage"></div>
+<canvas id="flo" width="1920" height="1080"></canvas>
+<canvas id="grain" width="1920" height="1080"></canvas>
+<div id="fade"></div>
+<script>window.FILM_BPM_DEFAULT = 144.56 /* Ooh La La, beat 0.41505 s */
+window.FILM_BPM = Number(new URLSearchParams(location.search).get("bpm")) || window.FILM_BPM_DEFAULT || 99.967</script>
+<script src="zh.js"></script>
+<script src="engine.js"></script>
+<script src="cc-marks.js"></script>
+<script src="cc-glass.js"></script>
+<script src="cc-cards.js"></script>
+<script src="cc.js"></script>
+</body>
+</html>

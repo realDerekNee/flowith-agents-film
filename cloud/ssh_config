@@ -1,0 +1,8 @@
+Host *
+  User render
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+  UserKnownHostsFile ~/.ssh/known_hosts_film
+  StrictHostKeyChecking accept-new
+  BatchMode yes
+  ServerAliveInterval 30
